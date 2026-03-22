@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Maahira ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: Arial;
+      color: white;
+      text-align: center;
+    }
+
+    canvas {
+      display: block;
+      margin: auto;
+      background: black;
+    }
+
+    button {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px 30px;
+      font-size: 20px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      display: none;
+      cursor: pointer;
+    }
+
+    video {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+<button id="btn">Forgive Me ❤️</button>
+
+<video id="video" playsinline>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<audio id="music" loop src="song.mp3"></audio>
+<audio id="heartbeat" loop src="heartbeat.mp3"></audio>
+<audio id="rain" loop src="rain.mp3"></audio>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const btn = document.getElementById("btn");
+const video = document.getElementById("video");
+
+const music = document.getElementById("music");
+const heartbeat = document.getElementById("heartbeat");
+const rain = document.getElementById("rain");
+
+let img = new Image();
+img.src = "myphoto.jpg";
+
+let angle = 20;
+let alpha = 0;
+let darkness = 0;
+
+// Rain particles
+let rainDrops = [];
+for (let i = 0; i < 120; i++) {
+  rainDrops.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    speed: 2 + Math.random() * 3
+  });
+}
+
+// YOUR EXACT MESSAGE
+let message = `hey fucker i am really sorry please lets fix things please lets sort things out. its not fine without you its not fine when we are like this i cant function without you i cant live without you. jaan ho meri maahira i love you yaar please aaja waps please normal karte sab please hug me please just fucking slap me slap tf outta me maahira please fucking hug me and please sab theek karte yaar please meet me tomorrow please yaar i fucking miss you my CUBEROOT2 mil le yaar tumko dekh ke sab theek hojata mai theek hojata please bring my smile back please come back fucker i love you i miss you.`;
+
+// typing effect
+let displayText = "";
+let index = 0;
+
+function typeText() {
+  if (index < message.length) {
+    displayText += message[index];
+    index++;
+  }
+}
+
+function drawText(text, x, y, maxWidth, lineHeight) {
+  let words = text.split(" ");
+  let line = "";
+
+  for (let n = 0; n < words.length; n++) {
+    let testLine = line + words[n] + " ";
+    let w = ctx.measureText(testLine).width;
+
+    if (w > maxWidth && n > 0) {
+      ctx.fillText(line, x, y);
+      line = words[n] + " ";
+      y += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line, x, y);
+}
+
+function drawRain() {
+  ctx.strokeStyle = "rgba(173,216,230,0.4)";
+  ctx.lineWidth = 1;
+
+  rainDrops.forEach(drop => {
+    ctx.beginPath();
+    ctx.moveTo(drop.x, drop.y);
+    ctx.lineTo(drop.x, drop.y + 10);
+    ctx.stroke();
+
+    drop.y += drop.speed;
+    if (drop.y > canvas.height) {
+      drop.y = 0;
+      drop.x = Math.random() * canvas.width;
+    }
+  });
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  drawRain();
+
+  // fade in
+  if (alpha < 1) alpha += 0.01;
+  ctx.globalAlpha = alpha;
+
+  // NAME
+  ctx.fillStyle = "pink";
+  ctx.font = "bold 32px Arial";
+  ctx.fillText("MAAHIRA ❤️", canvas.width/2 - 110, 50);
+
+  // YOU (bowing)
+  ctx.save();
+  ctx.translate(canvas.width/2, canvas.height - 120);
+  ctx.rotate(angle * Math.PI / 180);
+  ctx.drawImage(img, -120, -320, 240, 360);
+  ctx.restore();
+
+  // MESSAGE
+  ctx.fillStyle = "red";
+  ctx.font = "16px Arial";
+  drawText(displayText, 20, 100, canvas.width - 40, 22);
+
+  ctx.globalAlpha = 1;
+
+  // dark emotional overlay
+  darkness += 0.0005;
+  ctx.fillStyle = `rgba(0,0,0,${darkness})`;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // animation
+  angle += 0.5;
+  if (angle > 60) angle = 20;
+
+  typeText();
+
+  requestAnimationFrame(draw);
+}
+
+// Start audio on first tap
+document.body.addEventListener("click", () => {
+  music.volume = 0.5;
+  heartbeat.volume = 0.3;
+  rain.volume = 0.4;
+
+  music.play();
+  heartbeat.play();
+  rain.play();
+}, { once: true });
+
+// Show forgive button after delay
+setTimeout(() => {
+  btn.style.display = "block";
+}, 10000);
+
+// Button → play video
+btn.onclick = () => {
+  canvas.style.display = "none";
+  btn.style.display = "none";
+  video.style.display = "block";
+  video.play();
+};
+
+img.onload = draw;
+</script>
+
+</body>
+</html>
